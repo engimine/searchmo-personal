@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SearchMO Personal — demo interactivo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>SearchMO Personal · demo interactivo</h1>
+    <span class="meta">Catálogo real Mercadona · 4.358 productos · MIT</span>
+  </header>
+
+  <div class="container">
+
+    <section class="card">
+      <h2>1. ¿Quién busca?</h2>
+      <p>Elige un perfil. El buscador se comporta distinto según el cliente.</p>
+      <div class="persona-row">
+        {% for key, p in personas.items() %}
+        <label class="persona-card">
+          <input type="radio" name="persona" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+          <span class="persona-label">{{ p.label }}</span>
+          <span class="persona-desc">{{ p.description }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <div id="profileBox" class="profile-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Buscar</h2>
+      <p>Prueba: <code>leche</code>, <code>pan</code>, <code>yogur</code>, <code>cena rápida vegana barata</code>, <code>desayuno sin gluten para niños</code>, <code>merienda bio</code>.</p>
+      <div class="search-row">
+        <input id="q" placeholder="Escribe tu búsqueda..." value="leche">
+        <button id="searchBtn">Buscar</button>
+      </div>
+      <div id="intentBox" class="intent-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Resultados</h2>
+      <div id="resultsBox" class="split">
+        <div>
+          <div class="col-title">SearchMO actual</div>
+          <ul id="baselineList" class="product-list"></ul>
+        </div>
+        <div>
+          <div class="col-title personal" id="personalTitle">Personalizado</div>
+          <ul id="personalList" class="product-list"></ul>
+        </div>
+      </div>
+      <div id="healthBox" class="health-box"></div>
+    </section>
+
+    <section class="card menu-card">
+      <h2>4. Menú semanal del chef <span class="pill optional">solo con opt-in salud</span></h2>
+      <button id="menuBtn">Generar menú</button>
+      <div id="menuBox" class="menu-box"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    Mock funcional · sin GPU · sin Vector DB · pass-through si no hay perfil · todo MIT.
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function persona() {
+      return document.querySelector('input[name="persona"]:checked').value;
+    }
+
+    function renderProducts(ul, products) {
+      ul.innerHTML = '';
+      if (!products || products.length === 0) {
+        ul.innerHTML = '<li class="empty">Sin resultados.</li>';
+        return;
+      }
+      for (const p of products) {
+        const li = document.createElement('li');
+        li.className = 'product-item';
+        const tagsHtml = (p.tags || []).map(t => `<span class="tag dim">${t}</span>`).join('');
+        const allergensHtml = (p.allergens || []).map(t => `<span class="tag warn">${t}</span>`).join('');
+        li.innerHTML = `
+          <div class="product-rank">${p.rank}</div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-meta">${p.category}</div>
+            <div class="product-tags">${tagsHtml}${allergensHtml}</div>
+          </div>
+          <div class="product-price">${p.price.toFixed(2)} €</div>`;
+        ul.appendChild(li);
+      }
+    }
+
+    async function loadProfile() {
+      const r = await fetch(`/api/profile/${persona()}`);
+      const data = await r.json();
+      const box = $('profileBox');
+      if (!data.has_profile) {
+        box.innerHTML = `<em>Cliente sin perfil — el buscador devolverá el ranking general.</em>`;
+        return;
+      }
+      const repeats = (data.top_repeat_products || []).map(p =>
+        `<li>${p.name} <span class="dim">(${p.freq_pct}%)</span></li>`
+      ).join('');
+      let healthHtml = '';
+      if (data.health_optin && data.health_optin.opt_in) {
+        healthHtml = `<div class="health-badge">
+          <strong>Opt-in salud activo:</strong>
+          condiciones: ${(data.health_optin.conditions || []).join(', ') || '—'} ·
+          alergias: ${(data.health_optin.allergens || []).join(', ') || '—'}
+        </div>`;
+      }
+      box.innerHTML = `
+        <div class="kvtable">
+          <div><span>Segmento:</span> <b>${data.segment}</b></div>
+          <div><span>Ticket medio:</span> <b>${data.ticket_avg} €</b></div>
+          <div><span>Marca pref:</span> <b>${data.brand_pref}</b></div>
+          <div><span>Formato pref:</span> <b>${data.format_pref}</b></div>
+        </div>
+        <div class="repeat-list"><strong>Productos que repite:</strong><ul>${repeats}</ul></div>
+        ${healthHtml}`;
+    }
+
+    async function doSearch() {
+      const q = $('q').value.trim();
+      if (!q) return;
+      const r = await fetch(`/api/search?q=${encodeURIComponent(q)}&persona=${persona()}`);
+      const data = await r.json();
+
+      // Intent
+      const it = data.intent;
+      let intentHtml = '';
+      if (it.is_natural_language) {
+        const parts = [];
+        if (it.diet && it.diet.length) parts.push(`dieta: ${it.diet.join(', ')}`);
+        if (it.meal) parts.push(`comida: ${it.meal}`);
+        if (it.time_pref) parts.push(`tiempo: ${it.time_pref}`);
+        if (it.price_pref) parts.push(`precio: ${it.price_pref}`);
+        intentHtml = `<div class="intent-info">
+          <strong>Intención detectada:</strong> ${parts.join(' · ')}
+          ${it.target_categories.length ? `<div class="dim small">categorías: ${it.target_categories.join(', ')}</div>` : ''}
+        </div>`;
+      } else {
+        intentHtml = `<div class="intent-info dim">Query simple (1-2 palabras): pipeline normal SearchMO.</div>`;
+      }
+      $('intentBox').innerHTML = intentHtml;
+
+      // Results
+      renderProducts($('baselineList'), data.baseline);
+      renderProducts($('personalList'), data.personalized);
+      $('personalTitle').textContent = `Personalizado para: ${data.persona}`;
+
+      // Health adjustment summary
+      const hb = $('healthBox');
+      if (data.health_adjustment) {
+        const adj = data.health_adjustment;
+        const exHtml = adj.excluded_examples.map(e =>
+          `<li><strong>${e.name}</strong> — excluido por: <code>${e.reason}</code></li>`
+        ).join('');
+        hb.innerHTML = `<div class="health-applied">
+          <strong>Capa salud aplicada:</strong>
+          reglas: ${adj.rules_applied.join(', ')}.
+          ${adj.n_excluded} excluidos · ${adj.n_penalized} con score reducido · ${adj.n_promoted} promovidos.
+          ${exHtml ? `<ul class="small">${exHtml}</ul>` : ''}
+        </div>`;
+      } else {
+        hb.innerHTML = '';
+      }
+    }
+
+    async function loadMenu() {
+      const r = await fetch(`/api/menu/${persona()}`);
+      const data = await r.json();
+      const box = $('menuBox');
+      if (data.error) {
+        box.innerHTML = `<em>${data.error}. Cambia al perfil con opt-in salud activo.</em>`;
+        return;
+      }
+      let html = `<p class="dim">Total semana cenas: <strong>${data.total_week} €</strong></p>`;
+      for (const d of data.menu) {
+        if (d.skipped_reason) {
+          html += `<div class="menu-day skipped"><h3>${d.day} — ${d.name}</h3><div class="dim">Saltada: ${d.skipped_reason}</div></div>`;
+          continue;
+        }
+        const prods = (d.products || []).map(p => `<li>${p.name} <span class="dim">(${p.price.toFixed(2)} €)</span></li>`).join('');
+        const notes = (d.compatibility_notes || []).map(n => `<span class="tag">${n}</span>`).join('');
+        html += `<div class="menu-day">
+          <h3>${d.day} — ${d.name}</h3>
+          <div class="dim small">${d.technique} · ~${d.kcal} kcal · ${d.tiempo_min} min · ${notes}</div>
+          <ul>${prods}</ul>
+          <div class="dim small">total cena: ${d.total_price.toFixed(2)} €</div>
+        </div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    document.querySelectorAll('input[name="persona"]').forEach(r => r.addEventListener('change', () => {
+      loadProfile();
+      doSearch();
+      $('menuBox').innerHTML = '';
+    }));
+    $('searchBtn').addEventListener('click', doSearch);
+    $('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+    $('menuBtn').addEventListener('click', loadMenu);
+
+    loadProfile();
+    doSearch();
+  </script>
+</body>
+</html>

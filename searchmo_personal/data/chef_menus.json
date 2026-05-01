@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "license": "MIT",
+    "style": "alta cocina saludable de proximidad española",
+    "principles": [
+      "Producto fresco y de temporada peninsular",
+      "Técnica respetuosa: vapor, plancha, horno, papillote",
+      "Equilibrio plato: 50% verdura + 25% proteína magra + 25% grano integral o legumbre",
+      "Mínimo procesado, mínimo azúcar añadido",
+      "Sabor por especias y hierbas, no por sal o grasa saturada",
+      "Aceite de oliva virgen extra como única grasa principal"
+    ],
+    "endorsement": "Estilo aspiracional inspirado en el criterio de los chefs españoles 3 estrellas Michelin (Cenador de Amós, Quique Dacosta, ABaC, etc.). Sin endorsement nominal de ningún chef específico. Cualquier asociación nominal requiere acuerdo de colaboración aparte.",
+    "disclaimer": "Las cantidades y técnicas son orientativas. Adaptar al gusto y necesidades."
+  },
+  "weekly_dinners": [
+    {
+      "day": "lunes",
+      "name": "Crema de calabaza asada con jengibre",
+      "core_ingredients": ["calabaza", "puerro", "jengibre", "aceite oliva", "pipas calabaza"],
+      "technique": "asado al horno + triturado",
+      "compatible_diets": ["vegano", "vegetariano"],
+      "compatible_conditions": ["hipertension", "diabetes", "colesterol"],
+      "incompatible_allergens": [],
+      "kcal_aprox": 320,
+      "tiempo_min": 35
+    },
+    {
+      "day": "martes",
+      "name": "Merluza al vapor con verduras de temporada",
+      "core_ingredients": ["merluza", "calabacín", "zanahoria", "puerro", "aceite oliva", "limón"],
+      "technique": "vapor",
+      "compatible_diets": [],
+      "compatible_conditions": ["hipertension", "diabetes", "colesterol", "embarazo"],
+      "incompatible_allergens": ["pescado"],
+      "kcal_aprox": 290,
+      "tiempo_min": 25
+    },
+    {
+      "day": "miercoles",
+      "name": "Bowl de quinoa, pollo a la plancha y aguacate",
+      "core_ingredients": ["quinoa", "pollo", "aguacate", "tomate", "rúcula", "aceite oliva"],
+      "technique": "plancha + montar bowl",
+      "compatible_diets": [],
+      "compatible_conditions": ["hipertension", "diabetes", "colesterol"],
+      "incompatible_allergens": [],
+      "kcal_aprox": 480,
+      "tiempo_min": 30
+    },
+    {
+      "day": "jueves",
+      "name": "Sopa de lentejas con verduras",
+      "core_ingredients": ["lentejas", "zanahoria", "puerro", "tomate", "pimentón", "aceite oliva"],
+      "technique": "olla a fuego lento",
+      "compatible_diets": ["vegano", "vegetariano"],
+      "compatible_conditions": ["hipertension", "diabetes", "colesterol"],
+      "incompatible_allergens": [],
+      "kcal_aprox": 380,
+      "tiempo_min": 45
+    },
+    {
+      "day": "viernes",
+      "name": "Salmón al horno con espárragos y patata violeta",
+      "core_ingredients": ["salmón", "espárragos verdes", "patata", "limón", "eneldo", "aceite oliva"],
+      "technique": "papillote al horno",
+      "compatible_diets": [],
+      "compatible_conditions": ["hipertension", "colesterol", "embarazo"],
+      "incompatible_allergens": ["pescado"],
+      "kcal_aprox": 420,
+      "tiempo_min": 30
+    },
+    {
+      "day": "sabado",
+      "name": "Tortilla francesa de espinacas con tostada de aguacate",
+      "core_ingredients": ["huevo", "espinaca", "pan integral", "aguacate", "aceite oliva"],
+      "technique": "plancha",
+      "compatible_diets": ["vegetariano"],
+      "compatible_conditions": ["hipertension", "diabetes"],
+      "incompatible_allergens": ["huevo"],
+      "kcal_aprox": 360,
+      "tiempo_min": 15
+    },
+    {
+      "day": "domingo",
+      "name": "Ensalada templada de garbanzos y atún",
+      "core_ingredients": ["garbanzos", "atún", "tomate", "pimiento", "cebolla", "aceite oliva", "vinagre"],
+      "technique": "templado",
+      "compatible_diets": [],
+      "compatible_conditions": ["hipertension", "diabetes", "colesterol"],
+      "incompatible_allergens": ["pescado"],
+      "kcal_aprox": 410,
+      "tiempo_min": 20
+    }
+  ]
+}

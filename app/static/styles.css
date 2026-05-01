@@ -1,0 +1,81 @@
+:root {
+  --m-green: #008e36;
+  --m-green-soft: #e9f6ec;
+  --m-dark: #1a1a1a;
+  --m-grey: #5a5a5a;
+  --m-light: #f6f6f6;
+  --m-border: #dcdcdc;
+  --m-warn: #b85a00;
+  --m-radius: 6px;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0; background: #fafafa; color: var(--m-dark); line-height: 1.45;
+}
+.topbar {
+  background: var(--m-green); color: white; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar h1 { margin: 0; font-size: 18px; font-weight: 600; }
+.topbar .meta { font-size: 12px; opacity: 0.85; }
+.container { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.card {
+  background: white; border: 1px solid var(--m-border); border-radius: var(--m-radius);
+  padding: 22px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.card h2 { margin-top: 0; font-size: 17px; }
+.card p { margin: 6px 0 12px; font-size: 13px; color: var(--m-grey); }
+code { background: var(--m-light); padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+.persona-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.persona-card {
+  display: flex; flex-direction: column; padding: 12px; border: 1.5px solid var(--m-border);
+  border-radius: var(--m-radius); cursor: pointer; gap: 4px; background: white;
+}
+.persona-card:has(input:checked) { border-color: var(--m-green); background: var(--m-green-soft); }
+.persona-card input { display: none; }
+.persona-label { font-weight: 600; font-size: 13px; }
+.persona-desc { font-size: 11px; color: var(--m-grey); }
+.profile-box { margin-top: 12px; padding: 12px; background: var(--m-light); border-radius: var(--m-radius); font-size: 13px; }
+.profile-box .kvtable { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.profile-box .kvtable span { color: var(--m-grey); }
+.repeat-list { margin-top: 10px; font-size: 13px; }
+.repeat-list ul { margin: 4px 0 0 18px; padding: 0; }
+.repeat-list li { font-size: 12px; }
+.health-badge { margin-top: 10px; padding: 8px 12px; background: var(--m-green-soft); border-left: 3px solid var(--m-green); font-size: 12px; border-radius: 4px; }
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; padding: 12px 14px; border: 1.5px solid var(--m-border); border-radius: var(--m-radius); font-size: 15px; outline: none; }
+.search-row input:focus { border-color: var(--m-green); }
+.search-row button { background: var(--m-green); color: white; border: none; border-radius: var(--m-radius); padding: 0 22px; font-weight: 600; cursor: pointer; font-size: 14px; }
+.intent-box { margin-top: 10px; }
+.intent-info { padding: 8px 12px; border-radius: var(--m-radius); background: #fff8db; font-size: 12px; border-left: 3px solid #d4a017; }
+.intent-info.dim { background: var(--m-light); border-left-color: var(--m-border); color: var(--m-grey); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col-title { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--m-grey); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid var(--m-border); }
+.col-title.personal { color: var(--m-green); border-bottom-color: var(--m-green); }
+.product-list { list-style: none; padding: 0; margin: 0; max-height: 540px; overflow-y: auto; }
+.product-item { display: flex; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--m-border); border-radius: var(--m-radius); margin-bottom: 6px; gap: 10px; background: white; }
+.product-rank { font-weight: 700; font-size: 13px; color: var(--m-grey); min-width: 22px; }
+.product-info { flex: 1; }
+.product-name { font-weight: 600; font-size: 13px; }
+.product-meta { font-size: 11px; color: var(--m-grey); margin-top: 2px; }
+.product-tags { margin-top: 4px; }
+.product-price { font-weight: 700; font-size: 13px; white-space: nowrap; }
+.tag { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 8px; background: var(--m-green-soft); color: var(--m-green); font-weight: 600; margin-right: 3px; margin-bottom: 2px; }
+.tag.warn { background: #fff4e5; color: var(--m-warn); }
+.tag.dim { background: var(--m-light); color: var(--m-grey); }
+.health-box { margin-top: 12px; }
+.health-applied { padding: 10px 14px; background: var(--m-green-soft); border-left: 3px solid var(--m-green); border-radius: 4px; font-size: 12px; }
+.health-applied ul { margin: 6px 0 0 18px; padding: 0; }
+.empty { padding: 12px; color: var(--m-grey); font-style: italic; text-align: center; }
+.menu-card button { background: var(--m-green); color: white; border: none; padding: 8px 16px; border-radius: var(--m-radius); cursor: pointer; font-weight: 600; }
+.menu-box { margin-top: 14px; }
+.menu-day { background: var(--m-green-soft); border-left: 3px solid var(--m-green); padding: 10px 14px; margin-bottom: 8px; border-radius: 4px; }
+.menu-day h3 { margin: 0 0 4px; font-size: 14px; }
+.menu-day ul { margin: 4px 0 0 18px; padding: 0; font-size: 12px; }
+.menu-day.skipped { background: var(--m-light); border-left-color: var(--m-border); }
+.dim { color: var(--m-grey); }
+.small { font-size: 11px; }
+.pill { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 8px; background: var(--m-green-soft); color: var(--m-green); font-weight: 600; vertical-align: middle; margin-left: 6px; }
+.pill.optional { background: #fff8db; color: #b85a00; }
+footer { text-align: center; font-size: 12px; color: var(--m-grey); padding: 20px 0; }

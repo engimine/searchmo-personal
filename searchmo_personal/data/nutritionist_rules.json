@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "license": "MIT",
+    "sources": [
+      "SENC — Sociedad Española de Nutrición Comunitaria, Guías alimentarias",
+      "SEAS — Sociedad Española de Hipertensión Arterial",
+      "SED — Sociedad Española de Diabetes",
+      "AESAN — Agencia Española de Seguridad Alimentaria y Nutrición",
+      "AEPED — Asociación Española de Pediatría",
+      "FACE — Federación de Asociaciones de Celíacos de España"
+    ],
+    "disclaimer": "Reglas para personalización de búsqueda. No constituyen consejo médico. Las recomendaciones son orientativas y deben validarse con el profesional sanitario del cliente.",
+    "principle": "Mejor missing que falso positivo. Si no detectamos un tag con seguridad, no lo aplicamos."
+  },
+  "conditions": {
+    "hipertension": {
+      "label": "Hipertensión arterial",
+      "ref": "SEAS — ingesta de sodio < 5 g/día (< 2 g de sodio)",
+      "hard_exclude_tags": [],
+      "soft_penalize_tags": ["alto_sodio", "embutido_curado", "snack_salado", "conserva_salada"],
+      "soft_penalty": 0.4,
+      "promote_tags": ["bajo_sodio", "fruta_fresca", "verdura_fresca", "legumbre"],
+      "promote_boost": 0.25
+    },
+    "diabetes": {
+      "label": "Diabetes / prediabetes",
+      "ref": "SED — limitar azúcares libres a < 10% energía total",
+      "hard_exclude_tags": [],
+      "soft_penalize_tags": ["alto_azucar", "azucarado", "bolleria", "refresco_azucarado"],
+      "soft_penalty": 0.5,
+      "promote_tags": ["bajo_azucar", "fibra", "integral", "legumbre", "fruto_seco_natural"],
+      "promote_boost": 0.25
+    },
+    "colesterol": {
+      "label": "Hipercolesterolemia",
+      "ref": "SENC — limitar grasa saturada < 10% energía total",
+      "hard_exclude_tags": [],
+      "soft_penalize_tags": ["alto_grasa_saturada", "embutido_curado", "queso_curado"],
+      "soft_penalty": 0.4,
+      "promote_tags": ["pescado_azul", "fruto_seco_natural", "aceite_oliva", "fibra", "integral"],
+      "promote_boost": 0.25
+    },
+    "celiaquia": {
+      "label": "Enfermedad celíaca",
+      "ref": "FACE — exclusión absoluta de gluten (trigo, cebada, centeno, avena no certificada)",
+      "hard_exclude_tags": ["contiene_gluten"],
+      "soft_penalize_tags": [],
+      "soft_penalty": 0.0,
+      "promote_tags": ["sin_gluten"],
+      "promote_boost": 0.3
+    },
+    "embarazo": {
+      "label": "Embarazo",
+      "ref": "AESAN — recomendaciones para mujeres embarazadas",
+      "hard_exclude_tags": ["alcohol", "atun_rojo", "lacteo_no_pasteurizado", "embutido_curado_crudo", "pescado_crudo"],
+      "soft_penalize_tags": ["cafeina_alta"],
+      "soft_penalty": 0.3,
+      "promote_tags": ["folato", "hierro", "calcio", "fruta_fresca", "verdura_fresca"],
+      "promote_boost": 0.2
+    }
+  },
+  "allergens": {
+    "frutos_secos": {
+      "label": "Frutos secos",
+      "hard_exclude_tags": ["contiene_frutos_secos"]
+    },
+    "marisco": {
+      "label": "Marisco",
+      "hard_exclude_tags": ["contiene_marisco"]
+    },
+    "soja": {
+      "label": "Soja",
+      "hard_exclude_tags": ["contiene_soja"]
+    },
+    "huevo": {
+      "label": "Huevo",
+      "hard_exclude_tags": ["contiene_huevo"]
+    },
+    "leche": {
+      "label": "Leche / lácteos",
+      "hard_exclude_tags": ["contiene_lacteo"]
+    },
+    "gluten": {
+      "label": "Gluten",
+      "hard_exclude_tags": ["contiene_gluten"]
+    }
+  },
+  "diets": {
+    "vegano": {
+      "label": "Dieta vegana",
+      "hard_exclude_tags": ["contiene_carne", "contiene_pescado", "contiene_lacteo", "contiene_huevo", "contiene_miel"],
+      "promote_tags": ["vegano", "vegetal"],
+      "promote_boost": 0.3
+    },
+    "vegetariano": {
+      "label": "Dieta vegetariana",
+      "hard_exclude_tags": ["contiene_carne", "contiene_pescado"],
+      "promote_tags": ["vegetariano", "vegetal"],
+      "promote_boost": 0.25
+    }
+  }
+}
