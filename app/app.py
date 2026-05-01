@@ -122,12 +122,6 @@ print(f"[init] LISTO en {_total:.1f}s -> abre http://127.0.0.1:5000", flush=True
 app = Flask(__name__, template_folder="templates", static_folder="static")
 
 
-@app.before_request
-def _log_request():
-    from flask import request as _req
-    print(f"[req] {_req.method} {_req.path}", flush=True)
-
-
 @app.route("/")
 def index():
     return render_template("index.html", personas=PERSONAS)
@@ -135,7 +129,7 @@ def index():
 
 @app.route("/healthz")
 def healthz():
-    return jsonify({"ok": True, "version": "v2-waitress"})
+    return jsonify({"ok": True})
 
 
 @app.route("/api/search")
@@ -276,9 +270,7 @@ def api_menu(persona_key: str):
     if not persona or not persona.get("health_profile"):
         return jsonify({"error": "menu solo disponible con opt-in salud"}), 400
     hp = persona["health_profile"]
-    _t = time.time()
     menu = suggest_weekly_menu(CATALOG, hp, max_dinners=7)
-    print(f"[api_menu] suggest_weekly_menu: {time.time()-_t:.2f}s", flush=True)
     out = []
     for s in menu:
         if s.skipped_reason:
